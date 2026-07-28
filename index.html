@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dharani KR — Software Developer & CSE Student</title>
+<meta name="description" content="Portfolio of Dharani KR, final-year Computer Science and Engineering student from Pollachi, Tamil Nadu — Software Developer, Frontend Developer, and AI enthusiast." />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Dharani KR — Software Developer" />
+<meta property="og:description" content="Final-year CSE student. Software Developer, Frontend Developer, AI Enthusiast." />
+<meta property="og:type" content="website" />
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Dharani KR",
+  "jobTitle": "Software Developer (Aspiring)",
+  "address": { "@type": "PostalAddress", "addressLocality": "Pollachi", "addressRegion": "Tamil Nadu", "addressCountry": "IN" },
+  "alumniOf": "Computer Science and Engineering"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          navy: { DEFAULT: '#0B1B3A', 2: '#13224A', 3: '#1B2C56' },
+          paper: '#F7F8FC',
+          ink: '#0F1729',
+          slate2: '#64748B',
+          violet: { DEFAULT: '#7C5CFC', light: '#A78BFA' }
+        },
+        fontFamily: {
+          display: ['Space Grotesk', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Space Grotesk', sans-serif; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+  ::selection { background: #7C5CFC; color: white; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* Blinking cursor */
+  .cursor-blink { animation: blink 1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Ambient gradient */
+  .ambient { background: radial-gradient(circle at 20% 20%, rgba(124,92,252,.25), transparent 45%),
+                          radial-gradient(circle at 80% 30%, rgba(124,92,252,.15), transparent 40%),
+                          radial-gradient(circle at 50% 90%, rgba(124,92,252,.12), transparent 45%); }
+
+  /* Glass */
+  .glass { background: rgba(255,255,255,0.06); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.1); }
+  .light .glass { background: rgba(255,255,255,0.7); border: 1px solid rgba(15,23,41,0.06); }
+
+  .card { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -20px rgba(124,92,252,.35); }
+
+  .skill-fill { width: 0%; transition: width 1.4s cubic-bezier(.16,1,.3,1); }
+
+  #loader { transition: opacity .6s ease, visibility .6s ease; }
+
+  .nav-link { position: relative; }
+  .nav-link::after { content: ''; position: absolute; left:0; bottom:-4px; width:0; height:1px; background: currentColor; transition: width .3s ease; }
+  .nav-link:hover::after { width: 100%; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+
+<body class="bg-navy text-white transition-colors duration-500" id="body">
+
+<!-- Loader -->
+<div id="loader" class="fixed inset-0 z-[100] bg-navy flex items-center justify-center">
+  <div class="font-mono text-violet-light text-sm tracking-widest">
+    <span id="loaderText">initializing_portfolio</span><span class="cursor-blink">_</span>
+  </div>
+</div>
+
+<!-- Scroll progress -->
+<div id="progressBar" class="fixed top-0 left-0 h-[3px] bg-violet z-[90]" style="width:0%"></div>
+
+<!-- Nav -->
+<header class="fixed top-0 w-full z-[80] px-6 md:px-10">
+  <nav class="glass mt-4 rounded-2xl px-5 md:px-8 py-3 flex items-center justify-between max-w-6xl mx-auto">
+    <a href="#home" class="font-display font-semibold text-lg tracking-tight">DK<span class="text-violet-light">.</span></a>
+
+    <ul class="hidden md:flex items-center gap-7 text-sm font-medium">
+      <li><a href="#home" class="nav-link">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#experience" class="nav-link">Experience</a></li>
+      <li><a href="#certifications" class="nav-link">Certs</a></li>
+      <li><a href="#achievements" class="nav-link">Achievements</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <button id="themeToggle" aria-label="Toggle dark and light mode" class="w-9 h-9 rounded-full flex items-center justify-center border border-white/20 hover:border-violet-light transition-colors">
+        <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="iconSun" class="hidden" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <a href="#resume" class="hidden sm:inline-block bg-violet hover:bg-violet-light transition-colors text-white text-sm font-semibold px-4 py-2 rounded-full">Resume</a>
+      <button id="menuBtn" class="md:hidden w-9 h-9 flex items-center justify-center" aria-label="Open menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden md:hidden glass mt-2 rounded-2xl mx-2 px-6 py-5 flex flex-col gap-4 text-sm font-medium max-w-6xl md:mx-auto">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+    <a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#achievements">Achievements</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="relative min-h-screen flex items-center pt-32 pb-20 ambient overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 grid md:grid-cols-[1.3fr_0.9fr] gap-14 items-center">
+    <div>
+      <p class="font-mono text-violet-light text-sm mb-4 tracking-wide">// final year CSE student · Pollachi, Tamil Nadu</p>
+      <h1 class="font-display font-semibold text-5xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight">
+        Hi, I'm<br/>Dharani&nbsp;KR
+      </h1>
+      <p class="mt-5 text-lg text-white/70 font-medium">Final Year Computer Science and Engineering Student | Aspiring Software Engineer</p>
+
+      <div class="mt-5 font-mono text-base sm:text-lg text-violet-light flex items-center gap-1">
+        <span>&gt;</span><span id="typedText"></span><span class="cursor-blink">|</span>
+      </div>
+
+      <p class="mt-6 max-w-xl text-white/70 leading-relaxed">
+        I am passionate about software development, web technologies, artificial intelligence, and solving real-world problems through technology. I enjoy building modern applications, learning emerging technologies, and continuously improving my technical skills.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="#resume" class="bg-violet hover:bg-violet-light transition-colors px-6 py-3 rounded-full font-semibold text-sm">Download Resume</a>
+        <a href="#contact" class="border border-white/25 hover:border-violet-light transition-colors px-6 py-3 rounded-full font-semibold text-sm">Contact Me</a>
+      </div>
+
+      <div class="mt-8 flex items-center gap-5 text-white/60">
+        <a href="#" aria-label="GitHub" class="hover:text-violet-light transition-colors"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.09 3.29 9.4 7.86 10.93.57.1.78-.25.78-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.53-1.32-1.29-1.68-1.29-1.68-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.7 5.38-5.27 5.67.42.36.78 1.08.78 2.17v3.22c0 .3.2.66.79.55A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg></a>
+        <a href="#" aria-label="LinkedIn" class="hover:text-violet-light transition-colors"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.75C24 .78 23.2 0 22.22 0z"/></svg></a>
+        <a href="#" aria-label="Email" class="hover:text-violet-light transition-colors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="relative mx-auto">
+      <div class="absolute -inset-6 bg-violet/20 blur-3xl rounded-full"></div>
+      <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-[2rem] glass flex items-center justify-center overflow-hidden">
+        <span class="font-display text-7xl font-semibold text-violet-light">DK</span>
+      </div>
+      <div class="absolute -bottom-4 -left-4 glass rounded-2xl px-4 py-3 font-mono text-xs">
+        <p class="text-violet-light">status</p>
+        <p>open_to_opportunities</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-28 px-6 md:px-10">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-[0.9fr_1.1fr] gap-14">
+    <div class="reveal">
+      <p class="font-mono text-violet-light text-sm mb-3">01 · about</p>
+      <h2 class="font-display text-4xl font-semibold mb-6">About Me</h2>
+      <p class="text-white/70 leading-relaxed mb-4">
+        I'm a final-year Computer Science and Engineering student based in Pollachi, Tamil Nadu, with a strong foundation in programming, data structures, and modern web technologies. My academic journey has shaped a genuine curiosity for how software systems are designed, built, and scaled.
+      </p>
+      <p class="text-white/70 leading-relaxed mb-4">
+        I enjoy breaking down complex problems into manageable pieces, and I care about writing code that's clean and maintainable, not just functional. Working in teams comes naturally to me — I value clear communication and shared ownership of outcomes.
+      </p>
+      <p class="text-white/70 leading-relaxed">
+        I'm actively exploring artificial intelligence and full-stack development, and I'm looking for a Software Developer, Full Stack, Frontend, or AI/ML role where I can contribute from day one while continuing to grow.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 reveal">
+      <div class="card glass rounded-2xl p-5 text-center">
+        <p class="font-display text-3xl font-semibold text-violet-light"><span class="counter" data-target="7">0</span>+</p>
+        <p class="text-xs text-white/60 mt-1 font-mono">Projects</p>
+      </div>
+      <div class="card glass rounded-2xl p-5 text-center">
+        <p class="font-display text-3xl font-semibold text-violet-light"><span class="counter" data-target="5">0</span></p>
+        <p class="text-xs text-white/60 mt-1 font-mono">Languages</p>
+      </div>
+      <div class="card glass rounded-2xl p-5 text-center">
+        <p class="font-display text-3xl font-semibold text-violet-light"><span class="counter" data-target="8">0</span></p>
+        <p class="text-xs text-white/60 mt-1 font-mono">Certifications</p>
+      </div>
+      <div class="card glass rounded-2xl p-5 text-center">
+        <p class="font-display text-3xl font-semibold text-violet-light"><span class="counter" data-target="150">0</span>+</p>
+        <p class="text-xs text-white/60 mt-1 font-mono">Problems Solved</p>
+      </div>
+      <div class="card glass rounded-2xl p-5 text-center">
+        <p class="font-display text-3xl font-semibold text-violet-light">X.X</p>
+        <p class="text-xs text-white/60 mt-1 font-mono">CGPA (placeholder)</p>
+      </div>
+      <div class="card glass rounded-2xl p-5 text-center">
+        <p class="font-display text-3xl font-semibold text-violet-light"><span class="counter" data-target="1">0</span></p>
+        <p class="text-xs text-white/60 mt-1 font-mono">Internships</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-28 px-6 md:px-10 bg-navy-2/40">
+  <div class="max-w-6xl mx-auto">
+    <p class="font-mono text-violet-light text-sm mb-3 reveal">02 · skills</p>
+    <h2 class="font-display text-4xl font-semibold mb-12 reveal">What I work with</h2>
+
+    <div id="skillsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <div class="mt-10 reveal">
+      <p class="font-mono text-violet-light text-sm mb-3">soft skills</p>
+      <div class="flex flex-wrap gap-2" id="softSkills"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-28 px-6 md:px-10">
+  <div class="max-w-6xl mx-auto">
+    <p class="font-mono text-violet-light text-sm mb-3 reveal">03 · projects</p>
+    <h2 class="font-display text-4xl font-semibold mb-8 reveal">Selected Projects</h2>
+
+    <div class="flex flex-col sm:flex-row gap-4 mb-10 reveal">
+      <input id="projectSearch" type="text" placeholder="Search projects..." class="flex-1 bg-transparent border border-white/20 focus:border-violet-light outline-none rounded-full px-5 py-2.5 text-sm placeholder:text-white/40" />
+      <div id="filterBtns" class="flex flex-wrap gap-2">
+        <button data-filter="all" class="filter-btn active-filter px-4 py-2 rounded-full text-xs font-semibold border border-violet-light bg-violet/20">All</button>
+        <button data-filter="web" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-white/20">Web</button>
+        <button data-filter="ai" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-white/20">AI</button>
+        <button data-filter="app" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-white/20">App</button>
+      </div>
+    </div>
+
+    <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="py-28 px-6 md:px-10 bg-navy-2/40">
+  <div class="max-w-4xl mx-auto">
+    <p class="font-mono text-violet-light text-sm mb-3 reveal">04 · experience</p>
+    <h2 class="font-display text-4xl font-semibold mb-12 reveal">Experience</h2>
+
+    <div class="relative border-l border-white/15 pl-8 reveal">
+      <div class="absolute -left-[7px] top-1 w-3.5 h-3.5 rounded-full bg-violet"></div>
+      <p class="font-mono text-xs text-violet-light mb-1">Sample entry — replace with your internship details</p>
+      <h3 class="font-display text-xl font-semibold">Software Development Intern</h3>
+      <p class="text-white/60 text-sm mb-3">Company Name · Jun 2025 – Aug 2025</p>
+      <ul class="list-disc list-inside text-white/70 text-sm space-y-1 mb-3">
+        <li>Contributed to feature development within a small engineering team.</li>
+        <li>Collaborated on code reviews and improved test coverage for a shared module.</li>
+        <li>Worked with mentors to translate requirements into working code.</li>
+      </ul>
+      <div class="flex flex-wrap gap-2">
+        <span class="font-mono text-xs bg-white/5 border border-white/10 px-3 py-1 rounded-full">React</span>
+        <span class="font-mono text-xs bg-white/5 border border-white/10 px-3 py-1 rounded-full">Node.js</span>
+        <span class="font-mono text-xs bg-white/5 border border-white/10 px-3 py-1 rounded-full">MongoDB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="py-28 px-6 md:px-10">
+  <div class="max-w-6xl mx-auto">
+    <p class="font-mono text-violet-light text-sm mb-3 reveal">05 · certifications</p>
+    <h2 class="font-display text-4xl font-semibold mb-12 reveal">Certifications</h2>
+    <div id="certGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="py-28 px-6 md:px-10 bg-navy-2/40">
+  <div class="max-w-6xl mx-auto">
+    <p class="font-mono text-violet-light text-sm mb-3 reveal">06 · achievements</p>
+    <h2 class="font-display text-4xl font-semibold mb-12 reveal">Achievements & Activities</h2>
+    <div id="achieveGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume" class="py-28 px-6 md:px-10">
+  <div class="max-w-4xl mx-auto text-center reveal">
+    <p class="font-mono text-violet-light text-sm mb-3">07 · resume</p>
+    <h2 class="font-display text-4xl font-semibold mb-8">Resume</h2>
+    <div class="glass rounded-2xl aspect-[3/4] max-w-md mx-auto flex items-center justify-center mb-8">
+      <p class="font-mono text-sm text-white/50">resume_preview.pdf</p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="#" class="border border-white/25 hover:border-violet-light transition-colors px-6 py-3 rounded-full font-semibold text-sm">View Resume</a>
+      <a href="#" class="bg-violet hover:bg-violet-light transition-colors px-6 py-3 rounded-full font-semibold text-sm">Download Resume</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-28 px-6 md:px-10 bg-navy-2/40">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-14">
+    <div class="reveal">
+      <p class="font-mono text-violet-light text-sm mb-3">08 · contact</p>
+      <h2 class="font-display text-4xl font-semibold mb-6">Let's build something</h2>
+      <p class="text-white/70 mb-8 leading-relaxed">Open to Software Developer, Full Stack, Frontend, and AI/ML roles through campus placements. Reach out — I usually reply within a day.</p>
+      <div class="space-y-3 text-sm font-mono text-white/70">
+        <p>email &nbsp;→ dharani.kr@example.com</p>
+        <p>phone &nbsp;→ +91 00000 00000</p>
+        <p>location → Pollachi, Tamil Nadu, IN</p>
+      </div>
+      <div class="mt-8 glass rounded-2xl h-40 flex items-center justify-center">
+        <p class="font-mono text-xs text-white/40">map placeholder</p>
+      </div>
+    </div>
+
+    <form class="reveal space-y-4" onsubmit="return false;">
+      <div>
+        <label class="text-xs font-mono text-white/50">Name</label>
+        <input type="text" class="w-full mt-1 bg-transparent border border-white/20 focus:border-violet-light outline-none rounded-lg px-4 py-2.5 text-sm" required>
+      </div>
+      <div>
+        <label class="text-xs font-mono text-white/50">Email</label>
+        <input type="email" class="w-full mt-1 bg-transparent border border-white/20 focus:border-violet-light outline-none rounded-lg px-4 py-2.5 text-sm" required>
+      </div>
+      <div>
+        <label class="text-xs font-mono text-white/50">Subject</label>
+        <input type="text" class="w-full mt-1 bg-transparent border border-white/20 focus:border-violet-light outline-none rounded-lg px-4 py-2.5 text-sm">
+      </div>
+      <div>
+        <label class="text-xs font-mono text-white/50">Message</label>
+        <textarea rows="4" class="w-full mt-1 bg-transparent border border-white/20 focus:border-violet-light outline-none rounded-lg px-4 py-2.5 text-sm" required></textarea>
+      </div>
+      <!-- Connect this form to EmailJS: emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, this) -->
+      <button type="submit" class="w-full bg-violet hover:bg-violet-light transition-colors px-6 py-3 rounded-full font-semibold text-sm">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="px-6 md:px-10 py-12 border-t border-white/10">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <p class="font-mono text-xs text-white/50">© 2026 Dharani KR. All rights reserved.</p>
+    <ul class="flex gap-6 text-sm text-white/60">
+      <li><a href="#home" class="hover:text-violet-light">Home</a></li>
+      <li><a href="#projects" class="hover:text-violet-light">Projects</a></li>
+      <li><a href="#contact" class="hover:text-violet-light">Contact</a></li>
+    </ul>
+    <button id="backToTop" aria-label="Back to top" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:border-violet-light transition-colors">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+  </div>
+</footer>
+
+<script>
+  // Loader
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const l = document.getElementById('loader');
+      l.style.opacity = 0; l.style.visibility = 'hidden';
+    }, 700);
+  });
+
+  // Theme toggle (in-memory, no storage)
+  const html = document.documentElement, body = document.getElementById('body');
+  const moon = document.getElementById('iconMoon'), sun = document.getElementById('iconSun');
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const isLight = body.classList.toggle('light');
+    if (isLight) {
+      body.classList.remove('bg-navy','text-white'); body.classList.add('bg-paper','text-ink');
+      moon.classList.add('hidden'); sun.classList.remove('hidden');
+    } else {
+      body.classList.remove('bg-paper','text-ink'); body.classList.add('bg-navy','text-white');
+      sun.classList.add('hidden'); moon.classList.remove('hidden');
+    }
+  });
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn'), mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+  // Scroll progress + back to top visibility
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+  });
+  document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  // Typing animation
+  const roles = ['Software Developer', 'Frontend Developer', 'Problem Solver', 'AI Enthusiast', 'Tech Learner'];
+  let ri = 0, ci = 0, deleting = false;
+  const typedEl = document.getElementById('typedText');
+  function typeLoop() {
+    const word = roles[ri];
+    if (!deleting) {
+      ci++;
+      typedEl.textContent = word.slice(0, ci);
+      if (ci === word.length) { deleting = true; setTimeout(typeLoop, 1400); return; }
+    } else {
+      ci--;
+      typedEl.textContent = word.slice(0, ci);
+      if (ci === 0) { deleting = false; ri = (ri+1) % roles.length; }
+    }
+    setTimeout(typeLoop, deleting ? 40 : 80);
+  }
+  typeLoop();
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // Counters
+  const counters = document.querySelectorAll('.counter');
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target, target = +el.dataset.target;
+        let cur = 0; const step = Math.max(1, target/40);
+        const iv = setInterval(() => { cur += step; if (cur >= target) { cur = target; clearInterval(iv);} el.textContent = Math.floor(cur); }, 30);
+        counterObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(c => counterObs.observe(c));
+
+  // Skills data
+  const skillCategories = [
+    { name: 'Programming Languages', items: [['C',70],['C++',70],['Java',75],['Python',85],['JavaScript',80]] },
+    { name: 'Frontend', items: [['HTML',90],['CSS',85],['Tailwind CSS',85],['Bootstrap',75],['React',80],['Next.js',70]] },
+    { name: 'Backend', items: [['Node.js',75],['Express.js',70]] },
+    { name: 'Database', items: [['MySQL',75],['MongoDB',70]] },
+    { name: 'Tools', items: [['Git',85],['GitHub',85],['VS Code',90],['Postman',70],['Docker',55]] },
+    { name: 'Cloud & AI', items: [['AWS Basics',55],['Firebase',65],['Prompt Engineering',80],['Generative AI',75]] },
+  ];
+  const skillsGrid = document.getElementById('skillsGrid');
+  skillCategories.forEach(cat => {
+    const card = document.createElement('div');
+    card.className = 'card glass rounded-2xl p-6 reveal';
+    card.innerHTML = `<h3 class="font-display font-semibold mb-4">${cat.name}</h3>` +
+      cat.items.map(([name, pct]) => `
+        <div class="mb-3">
+          <div class="flex justify-between text-xs mb-1 font-mono text-white/60"><span>${name}</span><span>${pct}%</span></div>
+          <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+            <div class="skill-fill h-full bg-violet rounded-full" data-pct="${pct}"></div>
+          </div>
+        </div>`).join('');
+    skillsGrid.appendChild(card);
+    revealObs.observe(card);
+  });
+  const skillObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.skill-fill').forEach(f => f.style.width = f.dataset.pct + '%'); skillObs.unobserve(e.target); } });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('#skillsGrid > div').forEach(el => skillObs.observe(el));
+
+  const softSkills = ['Communication','Leadership','Teamwork','Problem Solving','Time Management','Adaptability'];
+  document.getElementById('softSkills').innerHTML = softSkills.map(s => `<span class="font-mono text-xs bg-white/5 border border-white/10 px-3 py-1.5 rounded-full">${s}</span>`).join('');
+
+  // Projects data
+  const projects = [
+    { title:'Portfolio Website', cat:'web', desc:'Personal portfolio built to showcase projects and skills to recruiters.', tech:['Next.js','Tailwind'], status:'Live' },
+    { title:'AI Resume Analyzer', cat:'ai', desc:'Analyzes resumes against job descriptions and suggests improvements.', tech:['Python','NLP'], status:'In Progress' },
+    { title:'Student Management System', cat:'web', desc:'CRUD app for managing student records, attendance, and grades.', tech:['React','Node.js','MySQL'], status:'Completed' },
+    { title:'Weather Application', cat:'app', desc:'Real-time weather lookup with a clean, responsive interface.', tech:['JavaScript','API'], status:'Completed' },
+    { title:'E-Commerce Website', cat:'web', desc:'Full-stack storefront with cart, checkout, and admin dashboard.', tech:['MERN'], status:'Completed' },
+    { title:'Task Management App', cat:'app', desc:'Kanban-style task tracker with drag-and-drop boards.', tech:['React','Firebase'], status:'Completed' },
+    { title:'Chat Application', cat:'app', desc:'Real-time messaging app with rooms and typing indicators.', tech:['Node.js','Socket.io'], status:'Completed' },
+  ];
+  const projectsGrid = document.getElementById('projectsGrid');
+  function renderProjects(list) {
+    projectsGrid.innerHTML = list.map(p => `
+      <div class="card glass rounded-2xl overflow-hidden reveal in" data-cat="${p.cat}" data-title="${p.title.toLowerCase()}">
+        <div class="h-36 bg-gradient-to-br from-violet/30 to-navy-3 flex items-center justify-center font-mono text-xs text-white/40">project preview</div>
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-display font-semibold">${p.title}</h3>
+            <span class="font-mono text-[10px] px-2 py-1 rounded-full bg-violet/20 text-violet-light">${p.status}</span>
+          </div>
+          <p class="text-sm text-white/60 mb-3">${p.desc}</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">${p.tech.map(t=>`<span class="font-mono text-[10px] bg-white/5 border border-white/10 px-2 py-1 rounded-full">${t}</span>`).join('')}</div>
+          <div class="flex gap-3 text-sm font-semibold">
+            <a href="#" class="text-violet-light hover:text-white transition-colors">GitHub →</a>
+            <a href="#" class="text-violet-light hover:text-white transition-colors">Live Demo →</a>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+  renderProjects(projects);
+
+  document.getElementById('filterBtns').addEventListener('click', (e) => {
+    if (!e.target.dataset.filter) return;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active-filter','border-violet-light','bg-violet/20'));
+    e.target.classList.add('active-filter','border-violet-light','bg-violet/20');
+    const f = e.target.dataset.filter;
+    renderProjects(f === 'all' ? projects : projects.filter(p => p.cat === f));
+  });
+  document.getElementById('projectSearch').addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase();
+    renderProjects(projects.filter(p => p.title.toLowerCase().includes(q)));
+  });
+
+  // Certifications
+  const certs = [
+    ['Python','Issuing Org'],['Java','Issuing Org'],['Web Development','Issuing Org'],['AWS','Issuing Org'],
+    ['AI','Issuing Org'],['Cloud Computing','Issuing Org'],['Data Structures','Issuing Org'],['SQL','Issuing Org']
+  ];
+  document.getElementById('certGrid').innerHTML = certs.map(([title, org]) => `
+    <div class="card glass rounded-2xl p-5 reveal in">
+      <div class="h-24 rounded-lg bg-white/5 flex items-center justify-center mb-3 font-mono text-[10px] text-white/40">certificate</div>
+      <h3 class="font-display font-semibold text-sm">${title}</h3>
+      <p class="text-xs text-white/50 mb-1">${org}</p>
+      <p class="text-xs text-white/40 mb-3 font-mono">Issued — 20XX</p>
+      <a href="#" class="text-xs font-semibold text-violet-light hover:text-white transition-colors">View Certificate →</a>
+    </div>`).join('');
+
+  // Achievements
+  const achievements = [
+    ['Hackathons','Participated in university-level hackathons'],
+    ['Coding Competitions','Solved contest problems on competitive platforms'],
+    ['Technical Events','Attended and presented at tech symposiums'],
+    ['Workshops','Completed hands-on workshops on emerging tech'],
+    ['Paper Presentations','Presented technical papers at conferences'],
+    ['Leadership','Led a student club or project team'],
+    ['Volunteering','Volunteered in campus technical initiatives'],
+    ['Awards','Recognized for academic or technical excellence'],
+  ];
+  document.getElementById('achieveGrid').innerHTML = achievements.map(([t,d]) => `
+    <div class="card glass rounded-2xl p-5 reveal in">
+      <h3 class="font-display font-semibold text-sm mb-1">${t}</h3>
+      <p class="text-xs text-white/50">${d}</p>
+    </div>`).join('');
+</script>
+</body>
+</html>
